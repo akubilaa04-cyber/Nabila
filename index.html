@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strukdat</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#333;
+    }
+
+    /* Navbar */
+    nav{
+      background:#2563eb;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    nav h2{
+      color:white;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:20px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+    }
+
+    /* Hero */
+    .hero{ 
+      text-align:center;
+      padding:80px 20px;
+      background:linear-gradient(to right,#2563eb,#60a5fa);
+      color:white;
+    }
+
+    .hero h1{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    /* Container */
+    .container{
+      padding:50px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:32px;
+      color:#2563eb;
+    }
+
+    /* Grid */
+    .materi-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    /* Card */
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#2563eb;
+    }
+
+    .card p{
+      margin-bottom:20px;
+      font-size:14px;
+      color:#666;
+      line-height:1.7;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:10px 18px;
+      background:#2563eb;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#1d4ed8;
+    }
+
+    /* ================= HALAMAN MATERI ================= */
+
+
+.halaman-materi{
+  display:none;
+  min-height:100vh;
+  background:linear-gradient(to bottom,#020c24,#0f172a);
+  color:white;
+  padding:70px 12%;
+  animation:muncul 0.5s ease;
+}
+
+/* Animasi */
+
+@keyframes muncul{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* JUDUL */
+
+.halaman-materi h1{
+  font-size:70px;
+  margin-bottom:40px;
+  color:#60a5fa;
+  position:relative;
+  font-weight:bold;
+}
+
+.halaman-materi h1::after{
+  content:'';
+  width:130px;
+  height:6px;
+  background:#2563eb;
+  position:absolute;
+  left:0;
+  bottom:-15px;
+  border-radius:20px;
+}
+
+/* SUB JUDUL */
+
+.halaman-materi h2{
+  font-size:35px;
+  margin-top:45px;
+  margin-bottom:20px;
+  color:#93c5fd;
+  border-left:6px solid #2563eb;
+  padding-left:15px;
+}
+
+/* PARAGRAF */
+
+.halaman-materi p{
+  font-size:21px;
+  line-height:2;
+  color:#e2e8f0;
+  margin-bottom:30px;
+  text-align:justify;
+}
+
+/* LIST */
+
+.halaman-materi ul{
+  margin-left:30px;
+  margin-bottom:35px;
+}
+
+.halaman-materi li{
+  font-size:20px;
+  line-height:2;
+  color:#cbd5e1;
+}
+
+/* BOX ISI */
+
+.box-materi{
+  background:rgba(255,255,255,0.05);
+  padding:35px;
+  border-radius:25px;
+  margin-bottom:35px;
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* CODE */
+
+pre{
+  background:#0f172a;
+  color:#93c5fd;
+  padding:25px;
+  border-radius:20px;
+  overflow:auto;
+  line-height:1.8;
+  font-size:17px;
+  margin-top:20px;
+  margin-bottom:30px;
+  border-left:5px solid #2563eb;
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+/* BUTTON KEMBALI */
+
+.kembali{
+  margin-top:40px;
+  padding:14px 28px;
+  font-size:18px;
+  border-radius:14px;
+  background:linear-gradient(to right,#2563eb,#3b82f6);
+  transition:0.3s;
+}
+
+.kembali:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(37,99,235,0.4);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  .halaman-materi{
+    padding:50px 8%;
+  }
+
+  .halaman-materi h1{
+    font-size:45px;
+  }
+
+  .halaman-materi h2{
+    font-size:28px;
+  }
+
+  .halaman-materi p{
+    font-size:18px;
+  }
+
+  .halaman-materi li{
+    font-size:17px;
+  }
+
+}
+
+pre{
+  background:#0f172a;
+  color:#93c5fd;
+  padding:20px;
+  border-radius:15px;
+  overflow:auto;
+  line-height:1.8;
+}
+
+code{
+  font-family:Consolas, monospace;
+  font-size:16px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+
+    <h2>Resume</h2>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Materi</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+
+    <h1>Struktur Data IF 2G</h1>
+
+    <p>Teknik Informatika.</p>
+
+  </section>
+
+  <!-- HOME -->
+  <section class="container">
+
+    <h2 class="title">Daftar Materi</h2>
+
+    <div class="materi-list">
+
+      <div class="card">
+        <h3>Stack</h3>
+        <p>Struktur data LIFO.</p>
+        <button class="btn" onclick="bukaMateri('stack')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Queue</h3>
+        <p>Struktur data FIFO.</p>
+        <button class="btn" onclick="bukaMateri('queue')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Deque</h3>
+        <p>Double Ended Queue.</p>
+        <button class="btn" onclick="bukaMateri('deque')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Infix Prefix Postfix</h3>
+        <p>Konversi ekspresi matematika.</p>
+        <button class="btn" onclick="bukaMateri('infix')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Bubble Sort</h3>
+        <p>Sorting sederhana.</p>
+        <button class="btn" onclick="bukaMateri('bubble')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Selection Sort</h3>
+        <p>Sorting mencari minimum.</p>
+        <button class="btn" onclick="bukaMateri('selection')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Insertion Sort</h3>
+        <p>Sorting dengan penyisipan.</p>
+        <button class="btn" onclick="bukaMateri('insertion')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Rekursif</h3>
+        <p>Fungsi memanggil dirinya sendiri.</p>
+        <button class="btn" onclick="bukaMateri('rekursif')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Sequential Search</h3>
+        <p>Searching satu persatu.</p>
+        <button class="btn" onclick="bukaMateri('sequential')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Binary Search</h3>
+        <p>Searching membagi data menjadi dua.</p>
+        <button class="btn" onclick="bukaMateri('binary')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Hashing</h3>
+        <p>Penyimpanan dengan hash table.</p>
+        <button class="btn" onclick="bukaMateri('hashing')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Merge Sort</h3>
+        <p>Divide and conquer sorting.</p>
+        <button class="btn" onclick="bukaMateri('merge')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Quick Sort</h3>
+        <p>Sorting menggunakan pivot.</p>
+        <button class="btn" onclick="bukaMateri('quick')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Shell Sort</h3>
+        <p>Pengembangan insertion sort.</p>
+        <button class="btn" onclick="bukaMateri('shell')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Counting Sort</h3>
+        <p>Sorting menggunakan perhitungan jumlah data.</p>
+        <button class="btn" onclick="bukaMateri('counting')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Linked List</h3>
+        <p>Struktur node terhubung.</p>
+        <button class="btn" onclick="bukaMateri('linkedlist')">Baca Materi</button>
+      </div>
+
+      <div class="card">
+        <h3>Tree</h3>
+        <p>Struktur data hirarki.</p>
+        <button class="btn" onclick="bukaMateri('tree')">Baca Materi</button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= HALAMAN MATERI ================= -->
+
+  <div class="halaman-materi" id="stack">
+
+  <h1>Stack</h1>
+
+  <div class="box-materi">
+
+    <p>
+      Stack menggunakan konsep 
+      <b>LIFO (Last In First Out)</b>, 
+      satu struktur data dimana penambahan dan penghapusan data, hanya dapat dilakukan pada satu ujung yang sama, atau yang biasa dikenal dengan istilah top. Semakin data jauh berada dari posisi top, maka data tersebut diindikasikan berada di stack lebih lama dibandingkan dengan data yang berada dekat pada data di posisi top. Jika terdapat data baru yang ditambahkan di stack, maka data ini pulalah yang akan dihapus ketika terdapat proses penghapusan data. Konsep ini dikenal dengan nama LIFO-Last In First Out.
+    </p>
+
+
+  </div>
+
+  <h2>Operasi Pada Stack</h2>
+
+  <div class="box-materi">
+
+    <ul>
+      <li>Push → penambahan data baru pada posisi top dari stack</li>
+      <li>Pop → penghapusan data yang terdapat di posisi top dari stack.
+         Return value dari fungsi ini adalah data yangdihapus dari stack tersebut</li>
+      <li>Peek → informasi data yang terletak pada posisi top</li>
+      <li>isEmpty → untuk memeriksa apakah stack dalam keadaan kosong</li>
+      <li>Size →  informasi jumlah data yang terdapat pada stack</li>
+    </ul>
+
+  </div>
+
+  <h2>Contoh Program Python</h2>
+
+  <div class="box-materi">
+
+    <pre>
+     def stack():
+        s=[]
+        return (s)
+    def push(s,data):
+        s.append(data)
+    def pop(s):
+        data=s.pop()
+        return(data)
+    def peek(s):
+        return(s[len(s)-1])
+    def isEmpty(s):
+        return (s==[])
+    def size(s):
+        return(len(s))
+    </pre>
+
+    </div>
+
+    <button class="btn kembali" onclick="kembali()">
+        Kembali
+    </button>
+
+    </div>
+
+  <div class="halaman-materi" id="queue">
+    <h1>Queue</h1>
+    <div class="box-materi">
+    <p>Queue menggunakan konsep 
+        <b>FIFO (First In First Out).</b>
+        Queues atau antrian merupakan struktur data dimana penambahan data baru dan penghapusan
+        data berada di ujung yang berbeda. Hal ini berbeda dengan stacks, dimana penambahan data
+        baru dan penghapusan data, dilakukan pada ujung yang sama.
+        Pada Queues, seperti halnya antrian, penambahan data baru dilakukan di suatu ujung atau yang
+        dikenal dengan nama rear, dan penghapusan data dilakukan pada ujung yang dikenal dengan
+        nama front.
+    </p>
+    </div>
+    <h2>operasi pada queues</h2>
+    <div class="box-materi">
+        <ul>
+      <p>Terdapat beberapa operasi dasar pada struktur data Queues ini,antara lain:</p>
+      <li>queue() → inisialisasi struktur data queue kosong</li>
+      <li>enqueue(data) → penambahan data baru pada queue</li>
+      <li>dequeue → penghapusan data</li>
+      <li>isEmpty → pengecekan apakah queue dalam keadaan kosong</li>
+      <li>Size →  informasi jumlah data yang terdapat pada queue</li>
+    </ul>
+
+    </div>
+    <h2>operasi-operasi yang terdapat pada queues</h2>
+
+  <div class="box-materi">
+
+    <pre>
+    def createQueue():
+        q=[]
+        return (q)
+    def enqueue(q,data):
+        q.insert(0,data)
+        return(q)
+    def dequeue(q):
+        data=q.pop()
+        return(data)
+    def isEmpty(q):
+        return (q==[])
+    def size(q):
+        return (len(q))
+    </pre>
+
+    </div>
+    <h2>implementasi-queues</h2>
+    <div class="box-materi">
+        <p>Contoh implementasi queues ini adalah permainan anak-anak, yaitu permainan ular naga. Pada
+            permainan ini, sekelompok anak berbaris dan dan terdapat dua buah anak sebagai penjaga, yang
+            bertugas untuk 'menangkap anak' seiring dengan lagu 'ular naga' berakhir. Permainan ini akan
+            berakhir jika hanya terdapat satu anak yang memenangkan permainan, yaitu anak tersebut lolos
+            dari tangkapan penjaga</p>
+    </div>
+    <h2>contoh permainan ular naga</h2>
+
+  <div class="box-materi">
+
+    <pre>
+        def ularNaga(nama, hitungan):
+            gameQueue = createQueue()
+            for namaAnak in nama:
+                enqueue(gameQueue,namaAnak)
+            print('Peserta Permainan=',gameQueue)
+             while size(gameQueue) > 1:
+                for i in range(hitungan):
+                    enqueue(gameQueue,dequeue(gameQueue))
+                    print('hitungan ke-',i,'=',gameQueue)
+                dequeue(gameQueue)
+                print('Peserta Permainan=',gameQueue)
+            return dequeue(gameQueue)
+    </pre>
+
+    </div>
+    
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="deque">
+    <h1>Deque</h1>
+    <div class="box-materi">
+    <p>Struktur data yang ketiga adalah Deques. Jika pada stacks, penambahan data baru dan penghapusan dilakukan pada ujung yang sama, yaitu top, 
+        sedangkan pada queues, penambahan data baru dan penghapusan dilakukan pada ujung yang berbeda, yaitu rear(penambahan data) dan front(penghapusan data). 
+        Maka struktur data deques dapat dilakukan di kedua ujung, seperti halnya queues, hanya terdapat sedikit perbedaan. penambahan data dapat dilakukan pada kedua ujung, 
+        baik front maupun rear. Begitu juga halnya dengan penghapusan data yang dapat dilakukan pada front maupun rear.</p>
+    </div>
+        <h2>operasi deques</h2>
+    <div class="box-materi">
+        <ul>
+      <p>Operasi-operasi yang terdapat pada deques antara lain:</p>
+      <li>deque() → inisialisasi struktur data deque kosong</li>
+      <li>addFront(data) → penambahan data baru di ujung front pada deque</li>
+      <li>addRear(data) → penambahan data baru di ujung rear pada deque</li>
+      <li>removeRear () → penghapusan data pada ujung rear</li>
+      <li>removeFront (), → penghapusan data pada ujung front</li>
+      <li>isEmpty → pengecekan apakah deque dalam keadaan kosong</li>
+      <li>Size →  informasi jumlah data yang terdapat pada deque</li>
+    </ul>
+
+    </div>
+    <h2>struktur data deques</h2>
+    <div class="box-materi">
+        <ul>
+      <li>indeks awal list, yaitu indeks ke-0, adalah posisi front pada deques</li>
+      <li>indeks akhir list, yaitu indeks terakhir, adalah posisi rear pada deques</li>
+        </ul>
+    <p>Oleh karena itu, penambahan data baru pada posisi front dapat dilakukan dengan method
+        insert() pada posisi ke-0. Sedangkan penambahan data baru pada posisi rear dapat dilakukan
+        dengan method append , yang merupakan penambahan data baru pada list di posisi terakhir.
+
+        Sedangkan penghapusan data pada posisi front dapat dilakukan dengan method pop() pada
+        posisi ke-0, sedangkan penghapusan data pada posisi rear dilakukan dengan method pop() .</p>
+
+    </div>
+    <h2>implementasi deques dengan menggunakan List :</h2>
+
+  <div class="box-materi">
+
+    <pre>
+    def createDeque():
+        d=[]
+        return (d)
+    def addFront(d,data):
+        d.insert(0,data)
+        return(d)
+    def addRear(d,data):
+        d.append(data)
+        return(d)
+    def removeRear(d):
+        data=d.pop()
+        return(data)
+    def removeFront(d):
+        data=d.pop(0)
+        return(data)
+    def isEmpty(d):
+        return (d==[])
+    def size(d):
+        return (len(d))
+    </pre>
+
+    </div>
+    <h2>implementasi deques</h2>
+    <div class="box-materi">
+        <p>Contoh implementasi Deques adalah pengecekan apakah suatu kata merupakan palindrom.
+            Palindrom merupakan rangkaian kata atau bilangan yang terbaca sama baik dari depan maupun dari belakang. 
+            Struktur data deques paling tepat digunakan untuk memeriksa apakah suatu kata maupun bilangan adalah palindrom.
+             Untuk memeriksa apakah suatu kata adalah palindrome, dapat dilakukan dengan memeriksa apakah 
+             ujung yang terletak pada front dan ujung yang terletak pada rear, merupakan karakter yang sama.</p>
+    </div>
+    <h2>contoh cek palindrom</h2>
+    <div class="box-materi">
+    <pre>
+    def createDeque():
+        d=[]
+        return (d)
+        def cekPalindrom(string):
+            palindrom=createDeque()
+            for huruf in string:
+            addRear(palindrom,huruf)
+        cek=True
+        while size(palindrom)>1:
+             a=removeRear(palindrom)
+            b=removeFront(palindrom)
+            if (a==b):
+                 cek=cek and True
+             else:
+                cek=cek and False
+        return cek
+    print(cekPalindrom('hannah'))
+    print(cekPalindrom('surabaya'))
+    print(cekPalindrom('abcdcba'))
+    print(cekPalindrom('katak'))
+    print(cekPalindrom('taat'))
+    print(cekPalindrom('dia'))
+    </pre>
+    </div>
+    <h2>Hasil</h2>
+    <div class="box-materi">
+    <pre>
+    True
+    False
+    True
+    True
+    True
+    False
+    </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="infix">
+    <h1>Infix Prefix Postfix</h1>
+    <div class="box-materi">
+    <p>Eksperssi aritmatik yang sering ditemui adalah operasi aritmatik infix. 
+      Pada operasi aritmatik infix ini, operator (+,-,*,/, dll) berada diantara dua buah operand (bilangan). 
+      Ekspressi aritmatik ini dapat dengan mudah diselesaikan ketika tidak ada ambiguitas, seperti:</p>
+      <p>A + B A ∗ X A − B + C</p>
+      <p>Akan tetapi, ekspressi aritmatik ini akan sulit diselesaikan jika terjadi ambiguitas,
+         seperti ekspressi aritmatik berikut ini:</p>
+      <p>A + B ∗ C</p>
+    </div>
+    <h2>konversi infix ke postfix</h2>
+    <div class="box-materi">
+      <p>Berikut algoritma untuk konversi ekspressi aritmatik infix ke postfix :</p>
+      <ul>
+        <li>Buat struktur data stack untuk menampung operator</li>
+        <li>Baca ekspressi aritmatik dari kiri ke kanan tiap token:</li>
+        <p>p p jika token yang dibaca adalah operand maka masukkan operand tersebut ke dalam output string jika token yang 
+          dibaca adalah kurung buka maka push kurung buka tersebut ke dalam stack jika token yang dibaca adalah kurang tutup 
+          maka pop stack semua token sampai ditemukan kurung buka jika token yang dibaca adalah operator maka : pop operator-operator 
+          yang memiliki precedence lebih tinggi atau sama dan masukkan operator tersebut ke dalam output string push token operator ke dalam stack</p>
+        <li>Jika masih terdapat operator pada stack, maka pop operator yang tersisa dan letakkan pada output string</li>
+      </ul>  
+    </div>
+    <h2>Evaluasi Ekspresi Postfix</h2>
+    <div class="box-materi">
+      <p>Seperti yang sudah dijelaskan sebelumnya, evaluasi untuk ekspressi aritmatika Postfix dilakukan setelah terdapat dua buah operand sebelum sebuah operator.
+         Misalkan : 87+2*, yang berarti (8+7)*2=30, oleh karena itu berikut algoritma untuk mengevaluasi ekspressi aritmatika postfix :</p>
+      <ul>
+        <li>baca string mulai dari kiri</li>
+        <li>Jika character yang dibaca adalah sebuah operand, maka push operand tersebut.</li>
+        <li>Jika character yang dibaca adalah sebuah operator, maka pop dua buah operand yang
+            terdapat pada stack, operasikan dua buah operand tersebut dengan operator, dan push hasil
+            operasinya</li>
+        <li>hasil akhir adalah angka terakhir yang terdapat di dalam stack</li>
+      </ul>
+    </div>
+    <h2>Kode Evaluasi ekpresi postfix</h2>
+    <div class="box-materi">
+      <pre>
+        def evaluatePost(postStr):
+    operandStack=stack()
+    operator='+-/*'
+    for i in postStr:
+        if i not in operator:
+            push(operandStack,i)
+        else:
+            oprnd2=pop(operandStack)
+            oprnd1=pop(operandStack)
+            if i=='+':
+                result=float(oprnd1)+float(oprnd2)
+            elif i=='-':
+                result=float(oprnd1)-float(oprnd2)
+            elif i=='*':
+                result=float(oprnd1)*float(oprnd2)
+            else:
+                result=float(oprnd1)/float(oprnd2)
+                push(operandStack,result)
+        return(pop(operandStack))
+      </pre>
+    </div>
+    <h2>Ekpresi Infix Ke Postfix</h2>
+    <div class="box-materi">
+      <p>Menggunakan Stack - Waktu O(n) dan Ruang O(n)</p>
+      <p>Ide dasarnya adalah memindai ekspresi dari kiri ke kanan, 
+        langsung menempatkan operan (a, b, c…) dalam urutan yang sama seperti 
+        yang muncul ke dalam hasil dan menempatkan operator (+, -, *, /, ^) setelah operannya. 
+        Operator ditangani menggunakan tumpukan (stack) sehingga prioritas dan asosiatifitas tetap terjaga.</p>
+    </div>
+    <h2>Menggunakan Metode Postfix dan Reverse - Waktu O(n) dan Ruang O(n)</h2>
+    <div class="box-materi">
+      <p>Untuk mengubah ekspresi infiks menjadi prefiks, kita menggunakan metode infiks-ke-postfiks dengan sedikit modifikasi.</p>
+      <ul>
+        <li>Pertama, kita membalikkan ekspresi infiks karena prefiks dievaluasi dari kanan ke kiri (kebalikan dari postfiks).</li>
+        <li>Saat membalikkan, kita menukar '(' dengan ')' untuk mempertahankan pengelompokan subekspresi yang benar.</li>
+        <li>Sekarang, kita mengubah ekspresi yang telah dimodifikasi ini menjadi postfix menggunakan metode berbasis tumpukan standar.</li>
+        <li>Terakhir, kita membalikkan ekspresi postfix yang dihasilkan. Ini memberikan bentuk prefix yang benar.</li>
+      </ul>
+    </div>
+    <h2>Konversi Awalan Ke Sisipan</h2>
+    <div class="box-materi">
+      <p>Infiks : Suatu ekspresi disebut ekspresi infiks jika operator muncul di antara operan 
+        dalam ekspresi tersebut. Bentuknya sederhana, yaitu (operan1 operator operan2). Contoh: (A+B) * (CD)</p>
+      <p>Awalan (Prefix ): Suatu ekspresi disebut ekspresi awalan jika operator muncul dalam ekspresi sebelum operan. 
+        Bentuknya sederhana, yaitu (operator operan1 operan2).</p>
+      <p>Contoh: *+AB-CD (Infiks: (A+B) * (CD))</p>
+      <p>Diberikan sebuah ekspresi Prefiks, ubahlah menjadi ekspresi Infiks.</p>
+      <p>Contoh:</p>
+      <p>Masukan: Awalan: +AB-CD Keluaran: Sisipan: ((A+B)(CD))</p>
+      <p>Masukan: Awalan: -A/BC-/AKL Keluaran: Sisipan: ((A-(B/C))((A/K)-L))</p>
+
+      <p>algortima untuk konversi awalan ke sisipan:</p>
+      <ul>
+        <li>Bacalah ekspresi Awalan secara terbalik (dari kanan ke kiri)</li>
+        <li>Jika simbol tersebut merupakan operan, maka masukkan ke dalam Stack.</li>
+        <li>Jika simbol tersebut adalah operator, maka keluarkan dua operand dari Stack. 
+          Buat string dengan menggabungkan kedua operand dan operator di antaranya. string = (operand1 + operator + operand2) 
+          Dan masukkan kembali string hasil tersebut ke Stack.</li>
+        <li>Ulangi langkah-langkah di atas hingga akhir ekspresi Awalan.</li>
+        <li>Pada akhirnya, tumpukan hanya akan berisi 1 string, yaitu string hasil.</li>
+      </ul>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="bubble">
+    <h1>Bubble Sort</h1>
+    <div class="box-materi">
+    <p>Data tidak hanya sekedar diinput, tetapi data juga butuh diolah sehingga dapat diambil suatu
+    analisa. Proses pengurutan merupakan salah satu proses yang sangat penting dalam pengolahan
+    data. Misalkan terdapat data mahasiswa, terkadang dibutuhkan data yang urut berdasarkan nilai,
+    penghasilan orang tua, sehingga dari data yang urut tersebut dapat diambil keputusan mengenai
+    mahasiswa yang berhak menerima beasiswa.
+    Secara umum, proses pengurutan data ini dilakukan dengan membandingkan antara data yang
+    satu dengan data yang lain.
+    Algoritma sorting yang pertama, adalah Bubble Sort, yang terdiri dari:
+    Algoritma Bubble Sort dan Code</p>
+    <h2>Bubble sort mengurutkan data dengan cara sebagai berikut :</h2>
+    <div class="box-materi">
+    <ul>
+        <li>data dibaca mulai dari paling kiri atau mulai dari indeks ke 0 (phyton) dari suatu list data</li>
+        <li>Bandingkan antara dua buah data yang saling berdekatan (antara data ke i dan i+1), tukar posisi jika data ke-i lebih besar dibandingkan data ke-i+1 (pengurutan secara ascending)</li>
+        <li>pindah satu posisi</li>
+        <li>lakukan perbandingan seperti langkah ke-2 dan pindah satu posisi kembali seperti langkah ke-3. Lakukan terus menerus sampai indeks data terakhir.</li>
+        <li>Setelah langkah ke-4 dilakukan, maka data yang berada di posisi paling kanan (indeks ke-N)
+            adalah data terbesar .</li>
+        <li>Ulangi lagi langkah 1-4 dimulai dari indeks data ke 0 sampai dengan indeks ke N-1, N-2, ..., 0</li>
+    </ul>
+    <p>Setiap iterasi berakhir, data yang terletak di posisi paling kanan adalah data yang paling besar,
+        oleh karena itu algoritma ini disebut dengan 'bubble' karena data terbesar disetiap iterasi berakhir
+        bergerak keatas seperti halnya gelembung. Berikut ilustrasi algoritma bubble sort pada tiap iterasi.
+        Misalkan terdapat data [7, 2.5, 5. 10, 1].
+        Iterasi Kertama, bertujuan untuk memindahkan data terbesar, yaitu 10, ke posisi terakhir atau
+        paling kanan dari list (karena proses pengurutan secara ascending (dari kecil-ke besar)).</p>
+    </div>
+    </div>
+    <h2>implementasi algoritma</h2>
+    <div class="box-materi">
+
+    <pre>
+    def bubbleSort(listData):
+    print('Data yang akan diurutkan : ', listData)
+    count=0
+    for outIter in range(len(listData)-1,-1,-1):
+        print('outIter=',outIter)
+        count=count+1
+        print ('Iterasi ke-', count,':')
+        for i in range(outIter):
+            if listData[i]>listData[i+1]:
+                temp=listData[i]
+                listData[i]=listData[i+1]
+                listData[i+1]=temp
+                #listData[i],listData[i+1]=listData[i+1],listData[i]
+            print(outIter,'=',listData)
+        print('Data urut-',listData)
+    a=[12,0,5,1,11,20,4,2]
+    bubbleSort(a)
+    b=[12,11,5,1,0]
+    print('--')
+    bubbleSort(b)
+    </pre>
+    </div>
+    <h2>hasil kode</h2>
+    <div class="box-materi">
+        <pre>
+        Data yang akan diurutkan :  [12, 0, 5, 1, 11, 20, 4, 2]
+        outIter= 7
+        Iterasi ke- 1 :
+        7 = [0, 12, 5, 1, 11, 20, 4, 2]
+        7 = [0, 5, 12, 1, 11, 20, 4, 2]
+        7 = [0, 5, 1, 12, 11, 20, 4, 2]
+        7 = [0, 5, 1, 11, 12, 20, 4, 2]
+        7 = [0, 5, 1, 11, 12, 20, 4, 2]
+        7 = [0, 5, 1, 11, 12, 4, 20, 2]
+        7 = [0, 5, 1, 11, 12, 4, 2, 20]
+        outIter= 6
+        Iterasi ke- 2 :
+        6 = [0, 5, 1, 11, 12, 4, 2, 20]
+        6 = [0, 1, 5, 11, 12, 4, 2, 20]
+        6 = [0, 1, 5, 11, 12, 4, 2, 20]
+        6 = [0, 1, 5, 11, 12, 4, 2, 20]
+        6 = [0, 1, 5, 11, 4, 12, 2, 20]
+        6 = [0, 1, 5, 11, 4, 2, 12, 20]
+        outIter= 5
+        Iterasi ke- 3 :
+        5 = [0, 1, 5, 11, 4, 2, 12, 20]
+        5 = [0, 1, 5, 11, 4, 2, 12, 20]
+        5 = [0, 1, 5, 11, 4, 2, 12, 20]
+        5 = [0, 1, 5, 4, 11, 2, 12, 20]
+        5 = [0, 1, 5, 4, 2, 11, 12, 20]
+        outIter= 4
+        Iterasi ke- 4 :
+        4 = [0, 1, 5, 4, 2, 11, 12, 20]
+        4 = [0, 1, 5, 4, 2, 11, 12, 20]
+        4 = [0, 1, 4, 5, 2, 11, 12, 20]
+        4 = [0, 1, 4, 2, 5, 11, 12, 20]
+        outIter= 3
+        Iterasi ke- 5 :
+        3 = [0, 1, 4, 2, 5, 11, 12, 20]
+        3 = [0, 1, 4, 2, 5, 11, 12, 20]
+        3 = [0, 1, 2, 4, 5, 11, 12, 20]
+        outIter= 2
+        Iterasi ke- 6 :
+        2 = [0, 1, 2, 4, 5, 11, 12, 20]
+        2 = [0, 1, 2, 4, 5, 11, 12, 20]
+        outIter= 1
+        Iterasi ke- 7 :
+        1 = [0, 1, 2, 4, 5, 11, 12, 20]
+        outIter= 0
+        Iterasi ke- 8 :
+        Data urut- [0, 1, 2, 4, 5, 11, 12, 20]
+        --
+        Data yang akan diurutkan :  [12, 11, 5, 1, 0]
+        outIter= 4
+        Iterasi ke- 1 :
+        4 = [11, 12, 5, 1, 0]
+        4 = [11, 5, 12, 1, 0]
+        4 = [11, 5, 1, 12, 0]
+        4 = [11, 5, 1, 0, 12]
+        outIter= 3
+        Iterasi ke- 2 :
+        3 = [5, 11, 1, 0, 12]
+        3 = [5, 1, 11, 0, 12]
+        3 = [5, 1, 0, 11, 12]
+        outIter= 2
+        Iterasi ke- 3 :
+        2 = [1, 5, 0, 11, 12]
+        2 = [1, 0, 5, 11, 12]
+        outIter= 1
+        Iterasi ke- 4 :
+        1 = [0, 1, 5, 11, 12]
+        outIter= 0
+        Iterasi ke- 5 :
+        Data urut- [0, 1, 5, 11, 12]   
+        </pre>
+    </div>
+    <h2>keunggulan bubble sort</h2>
+    <div class="box-materi">
+        <ul>
+            <li>Algoritma bubble sort mudah dipahami dan diimplementasikan.</li>
+            <li>ini tidak memerlukan ruang memori tambahan.</li>
+            <li>Ini adalah algoritma pengurutan stabil, artinya elemen-elemen dengan nilai kunci yang sama mempertahankan urutan relatifnya dalam hasil pengurutan.</li>
+        </ul>
+    </div>
+    <h2>kekurangan bubble sort</h2>
+    <div class="box-materi">
+        <ul>
+            <li>Algoritma pengurutan gelembung (bubble sort) 
+                memiliki kompleksitas waktu O(n² ) yang membuatnya
+                sangat lambat untuk kumpulan data yang besar.</li>
+            <li>Algoritma pengurutan gelembung (bubble sort) hampir tidak memiliki atau hanya memiliki sedikit aplikasi di dunia nyata. 
+                Algoritma ini sebagian besar digunakan 
+                dalam bidang akademis untuk mengajarkan berbagai cara pengurutan.</li>
+        </ul>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="selection">
+    <h1>Selection Sort</h1>
+    <div class="box-materi">
+    <p>Selection Sort adalah algoritma pengurutan berbasis perbandingan. 
+        Algoritma ini mengurutkan dengan berulang kali memilih elemen terkecil (atau terbesar) 
+        dari bagian yang belum diurutkan dan menukarnya dengan elemen pertama yang belum diurutkan.</p>
+    <ul>
+        <li>Cari elemen terkecil dan tukar posisinya dengan elemen pertama. Dengan cara ini kita 
+            mendapatkan elemen terkecil pada posisi yang benar.</li>
+        <li>Kemudian, cari elemen terkecil di antara elemen yang tersisa (atau terkecil kedua) 
+            dan tukarkan dengan elemen kedua tersebut.</li>
+        <li>Kita terus melakukan ini sampai semua elemen dipindahkan ke posisi yang benar</li>
+    </ul>
+    </div>
+    <h2>contoh kode</h2>
+    <div class="box-materi">
+        <pre>
+        def selection_sort(arr):
+            n = len(arr)
+            
+            for i in range(n - 1):
+                # Anggap elemen pertama adalah yang terkecil
+                min_idx = i
+                
+                # Cari elemen terkecil di sisa array
+                for j in range(i + 1, n):
+                    if arr[j] < arr[min_idx]:
+                        min_idx = j
+                
+                # Tukar posisi
+                arr[i], arr[min_idx] = arr[min_idx], arr[i]
+
+
+        def print_array(arr):
+            for val in arr:
+                print(val, end=" ")
+            print()
+
+
+        # Data awal
+        arr = [64, 25, 12, 22, 11]
+
+        print("Original array:")
+        print_array(arr)
+
+        selection_sort(arr)
+
+        print("Sorted array:")
+        print_array(arr)
+        </pre>
+    </div>
+    <h2>hasil</h2>
+    <div class="box-materi">
+        <pre>
+            Original array:
+            64 25 12 22 11 
+            Sorted array:
+            11 12 22 25 64  
+        </pre>
+    </div>
+    <p>Analisis Kompleksitas Pengurutan Seleksi Kompleksitas Waktu: O(n² ) ,
+       karena terdapat dua loop bersarang:</p>
+    <div class="box-materi">
+      <ul>
+        <li>Satu perulangan untuk memilih elemen Array satu per satu = O(n)</li>
+        <li>Perulangan lain untuk membandingkan elemen tersebut dengan setiap elemen Array lainnya = O(n)</li>
+        <li>Oleh karena itu, kompleksitas keseluruhan = O(n) * O(n) = O(n*n) = O( n² )</li>
+      <p>Ruang Tambahan: O(1) karena satu-satunya memori tambahan yang digunakan adalah untuk variabel sementara.</p>
+      </ul>
+    </div>
+    <h2>Keunggulan Metode Pengurutan Seleksi</h2>
+    <div class="box-materi">
+      <ul>
+        <li>Mudah dipahami dan diterapkan, sehingga ideal untuk mengajarkan konsep dasar pengurutan.</li>
+        <li>Hanya membutuhkan ruang memori tambahan konstan O(1).</li>
+        <li>Algoritma ini membutuhkan lebih sedikit pertukaran (atau penulisan memori) 
+          dibandingkan dengan banyak algoritma standar lainnya. Hanya pengurutan siklus 
+          yang mengunggulinya dalam hal penulisan memori. Oleh karena itu, algoritma ini dapat 
+          menjadi pilihan sederhana ketika penulisan memori memakan biaya yang besar.</li>
+      </ul>
+    </div>
+    <h2>Kelemahan dari metdoe pengurutan seleksi</h2>
+    <div class="box-materi">
+      <ul>
+        <li>Algoritma Selection Sort memiliki kompleksitas waktu O(n^2), sehingga lebih lambat dibandingkan algoritma seperti Quick Sort atau Merge Sort .</li>
+        <li>Tidak mempertahankan urutan relatif elemen yang sama, yang berarti tidak stabil.</li>
+      </ul>
+    </div>
+    <h2>Penerapan Metode Pengurutan Seleksi</h2>
+    <div class="box-materi">
+      <ul>
+        <li>Sangat cocok untuk mengajarkan mekanisme pengurutan dasar dan desain algoritma.</li>
+        <li>Cocok untuk daftar kecil di mana biaya tambahan 
+          dari algoritma yang lebih kompleks tidak dibenarkan dan penulisan memori mahal 
+          karena membutuhkan lebih sedikit penulisan memori dibandingkan dengan algoritma pengurutan standar lainnya.</li>
+        <li>Algoritma Heap Sort didasarkan pada Selection Sort.</li>
+      </ul>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="insertion">
+    <h1>Insertion Sort</h1>
+    <div class="box-materi">
+    <p>Insertion sort adalah algoritma pengurutan sederhana yang bekerja 
+      dengan cara memasukkan setiap elemen dari daftar yang belum diurutkan secara iteratif ke posisi yang benar 
+      dalam bagian daftar yang sudah diurutkan. Ini seperti mengurutkan kartu remi di tangan Anda. Anda membagi kartu 
+      menjadi dua kelompok: kartu yang sudah diurutkan dan kartu yang belum diurutkan. Kemudian, Anda mengambil kartu 
+      dari kelompok yang belum diurutkan dan meletakkannya di tempat yang tepat dalam kelompok yang sudah diurutkan.</p>
+    <ul>
+      <li>Mulailah dengan elemen kedua karena elemen pertama diasumsikan sudah terurut.</li>
+      <li>Bandingkan elemen kedua dengan elemen pertama; jika elemen kedua lebih kecil, tukar posisinya.</li>
+      <li>Pindah ke elemen ketiga, bandingkan dengan dua elemen pertama, dan letakkan pada posisi yang benar.</li>
+      <li>Ulangi hingga seluruh array terurut.</li>
+    </ul>
+    </div>
+    <h2>Fungsi insertion sort</h2>
+    <div class="box-materi">
+      <pre>
+        def insertion_sort(arr):
+          n = len(arr)
+          
+          for i in range(1, n):
+              key = arr[i]
+              j = i - 1
+
+              # Geser elemen yang lebih besar dari key
+              while j >= 0 and arr[j] > key:
+                  arr[j + 1] = arr[j]
+                  j -= 1
+              
+              arr[j + 1] = key
+        def print_array(arr):
+          for x in arr:
+              print(x, end=" ")
+          print()
+
+
+        # Data
+        arr = [12, 11, 13, 5, 6]
+
+        # Proses sorting
+        insertion_sort(arr)
+
+        # Output
+        print("Sorted array:")
+        print_array(arr) 
+      </pre>
+    </div>
+    <h2>Hasil</h2>
+    <div class="box-materi">
+      <p>Sorted array:
+        5 6 11 12 13 </p>
+    </div>
+    <h2>keuntungan insertion sort</h2>
+    <div class="box-materi">
+      <ul>
+        <li>Sederhana dan mudah diterapkan.</li>
+        <li>Algoritma pengurutan yang stabil .</li>
+        <li>Efisien untuk daftar kecil dan daftar yang hampir terurut.</li>
+        <li>Efisien dalam hal penggunaan ruang karena merupakan algoritma in-place.</li>
+        <li>Adaptif. Jumlah inversi berbanding lurus dengan jumlah pertukaran. Misalnya, 
+          tidak ada pertukaran yang terjadi untuk array yang sudah diurutkan dan hanya membutuhkan waktu O(n).</li>
+      </ul>
+    </div>
+    <h2>Kerugian insertion sort</h2>
+    <div class="box-materi">
+      <ul>
+        <li>Tidak efisien untuk daftar yang besar.</li>
+        <li>Tidak seefisien algoritma pengurutan lainnya 
+          (misalnya, merge sort, quick sort) untuk sebagian besar kasus.</li>
+      </ul>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="rekursif">
+    <h1>Rekursif</h1>
+    <div class="box-materi">
+      <p>teknik dalam pemrograman di mana sebuah 
+        fungsi memanggil dirinya sendiri untuk menyelesaikan masalah dengan memecahnya menjadi sub-masalah yang lebih kecil. 
+        Ini adalah bentuk perulangan (looping) yang berhenti saat mencapai kondisi dasar (base case), sering digunakan untuk 
+        kasus kompleks seperti faktorial, deret Fibonacci, atau struktur data pohon</p>
+    </div>
+    <h2>iteratif</h2>
+    <div class="box-materi">
+      <p>Iteratif merupakan penyelesaian permasalahan dengan perulangan, menggunakan syntax for
+          atau while (pada Python).</p>
+      <p>Misalkan permasalahan perhitungan faktorial suatu bilangan, yaitu : ,
+         atau n! = n × (n − 1) × (n − 2) × (n − 3)×. . . ×1
+        maka perhitungan faktorial suatu bilangan dapat dilakukan dengan cara iterasi, yaitu
+        mengmenghitung operasi perkalian mulai dari bilangan tersebut sampai dengan satu.</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <pre>
+        def factorialIteratif(bilangan):
+          if bilangan <=1:
+            return(1)
+          else:
+            temp=bilangan
+            hasil=1
+            while temp>1:
+              hasil=hasil*temp
+              temp=temp-1
+            return(hasil)
+        print(factorialIteratif(4))
+      </pre>
+    </div>
+    <h2>Hasil</h2>
+    <div class="box-materi">
+      <p>24</p>
+    </div>
+    
+  <div class="box-materi">
+    <p>Dari fungsi tersebut dapat dilihat bahwa teknik pemrograman rekursif ini melibatkan pemanggilan
+      fungsinya itu sendiri dengan argument atau parameter yang berukuran lebih kecil. Berikut
+      beberapa aturan dalam teknik pemrograman rekursif:</p>
+    <ul>
+      <li>Fungsi rekursif harus memiliki base case, base case inilah yang berfungsi untuk
+          menghentikan pemanggilan terus menerus fungsi rekursif</li>
+      <li>fungsi rekursif harus memiliki sintaks yang dapat merubah state dari permasalahan, sehingga
+          semakin lama solusi permasalahan menuju base case yang sudah dibuat</li>
+      <li>Fungsi rekursif harus memanggil dirinya sendiri</li>
+    </ul>
+  </div>
+  <h2>Konversi Bilangan</h2>
+  <div class="box-materi">
+    <p>Bilangan integer dikenal juga sebagai bilangan dengan base 10 (desimal), sehingga memiliki
+      kemungkinan character angka dari 0 s.d 9. Sedangkan base 2 atau yang dikenal nama bilangan
+      biner, hanya memiliki kemungkinan character angka 0 dan 1 saja. Base 8 atau octal, hanya
+      memiliki character 0 s.d 7, sedangkan base 16 atau hexa, memiliki character angka mulai dari 0
+      s.d 9 dan 'A','B','C','D','E', dan 'F'. Masing-masing bilangan ini dapat dikonversikan menjadi
+      bilangan base lain, akan tetapi yang sering digunakan adalah konversi bilangan desimal ke
+      bilangan base yang lain, atau dari base 2, 8, 16 ke bilangan desimal. Berikut contoh konversi
+      bilangan desimal ke bilangan base 2, 8, atau 16.</p>
+    <p>Bilangan desimal 8 menjadi bilangan biner '1000'. Untuk merubah bilangan desimal 8 menjadi
+      biner, diperlukan operasi pembagian dan modulo dari bilangan desimal tersebut.</p>
+  </div>
+  <h2>Code</h2>
+  <div class="box-materi">
+    <pre>
+      def konversiDesimal(bilangan,base):
+        charBilangan='0123456789ABCDEF'
+        if bilangan<base:
+          return(charBilangan[bilangan])
+        else:
+          temp=bilangan//base
+          ind=bilangan % base
+          print(type(temp),temp,type(ind),ind)
+          return(konversiDesimal(temp,base)+charBilangan[ind])
+      konversiDesimal(5,2)
+    </pre>
+  </div>
+  <h2>Towers of Hanoi</h2>
+  <div class="box-materi">
+    <p>Towers of Hanoi ini diinspirasi oleh cerita mitos dari sebuah kuil di India. Pada saat itu, pendeta
+      memerintahkan para pekerjanya atau pendeta muda untuk memindahkan 64 piringan emas
+      dengan ukuran yang berbeda-beda dari satu tiang ke tiang lainnya. Syarat memindahkan piringan
+      emas ini adalah :</p>
+    <ul>
+      <li>piringan emas harus dipindahkan satu persatu</li>
+      <li>piringan emas berukuran kecil harus berada diatas piringan emas berukuran besar. Piringan
+        emas dan tiang,</li>
+    </ul>
+  </div>
+  <h2>Code</h2>
+  <div class="box-materi">
+    <pre>
+      def towers(n,awal,bantuan,tujuan):
+        if n==1:
+          print("Piringan - 1 dari-", awal,"ke-",tujuan)
+        else:
+          towers(n-1,awal,tujuan,bantuan)
+          print("Piringan -",n, "dari-",awal,"ke-", tujuan)
+          towers(n-1,bantuan,awal,tujuan)
+      towers(4,'A','B','C')
+    </pre>
+  </div>
+  <h2>Hasil</h2>
+  <div class="box-materi">
+    <pre>
+      Piringan - 1 dari- A ke- B
+      Piringan - 2 dari- A ke- C
+      Piringan - 1 dari- B ke- C
+      Piringan - 3 dari- A ke- B
+      Piringan - 1 dari- C ke- A
+      Piringan - 2 dari- C ke- B
+      Piringan - 1 dari- A ke- B
+      Piringan - 4 dari- A ke- C
+      Piringan - 1 dari- B ke- C
+      Piringan - 2 dari- B ke- A
+      Piringan - 1 dari- C ke- A
+      Piringan - 3 dari- B ke- C
+      Piringan - 1 dari- A ke- B
+      Piringan - 2 dari- A ke- C
+      Piringan - 1 dari- B ke- C
+    </pre>
+  </div>
+  <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="sequential">
+    <h1>Sequential Search</h1>
+    <div class="box-materi">
+    <p>Pencarian data terkadang sangat diperlukan pada proses komputasi, sistem informasi, dan lain-
+      lain. Dengan pencarian data ini maka data yang diperlukan dapat diketahui posisinya terhadap
+
+      kumpulan data yang lain, sehingga data ini dapat digunakan untuk proses berikutnya. Misalkan
+      pada data mahasiswa, diperlukan data lengkap tentang mahasiswa dengan Nomor induk
+      XXXXXX, maka diperlukan proses pencarian data tersebut dengan key berupa nomor induk
+      mahasiswa. Data yang didapat ini dapat digunakan untuk keperluan yang lain, misalkan keperluan
+      administratif.</p>
+    <p>Pada umumnya, proses pencarian data ini menghasilkan posisi data yang dicari terhadap
+      keseluruhan data, akan tetapi untuk pencarian data yang sederhana, nilai True atau False saja
+      yang dihasilkan, nilai ini menandakan apakah data berada di sekumpulan data ataukah tidak.
+      Proses pencarian sederhana ini sudah disediakan oleh python dengan menggunakan syntax in,
+      seperti contoh berikut:</p>
+    </div>
+    <div class="box-mmateri">
+      <pre>
+        a=[12,5,9,8,1,10,26]
+          11 in a
+      </pre>
+    </div>
+    <div class="box-mmateri">
+      <pre>
+        12 in a
+      </pre>
+    </div>
+    <div class="box-mmateri">
+      <pre>15 in a</pre>
+    </div>
+    <h2>Unordered List Sequential Search</h2>
+    <div class="box-materi">
+      <p>Pada unordered list sequential search, data berada pada keadaan acak, tidak terurut, sehingga
+        pencarian harus dilakukan mulai dari indeks awal sampai indeks terakhir dari data, atau pencarian
+        berhenti ketika data sudah ditemukan</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <pre>
+        def seqSearch(listData, data):
+          ind = 0
+          found = False
+          while ind < len(listData) and not found:
+            if listData[ind] == data:
+              found = True
+            else:
+              ind = ind+1
+              return found
+        a=[12,5,9,8,1,10,26]
+        seqSearch(a,1)
+      </pre>
+    </div>
+    <h2>Ordered List Sequential Search</h2>
+    <div class="box-materi">
+      <p>Pada ordered list sequential search, data sudah dalam keadaan terurut, hal ini tentunya dapat
+          mengurangi waktu komputasi pencarian. Ilustrasi algoritma pencarian ini,</p>
+    </div>
+    <h2>implementasi</h2>
+    <div class="box-materi">
+        <pre>
+          def orderedSeqSearch(listData, data):
+            ind = 0
+            found = False
+            stop = False
+            position=[]
+            while ind < len(listData) and not found and not stop:
+              if listData[ind] == data:
+                found = True
+                position.append(ind)
+              else:
+                if listData[ind] > data:
+                  stop = True
+                else:
+                  ind = ind+1
+                  if found:
+                    return ind
+                  else:
+                    return ('Data tidak ada')
+
+            a=[1,1,5,5,5,8,9,10,12,26]
+
+            ind=orderedSeqSearch(a,5)
+            print(ind)
+        </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="binary">
+    <h1>Binary Search</h1>
+    <div class="box-materi">
+      <p>Pada algoritma binary search pencarian tidak dilakukan satu persatu, melainkan memanfaatkan
+        kelebihan pencarian di data yang sudah terurut.
+        Pada binary search, pencarian dilakukan pertama kali di indeks list yang berada ditengah.
+        Jika data yang dicari sama dengan data pada indeks tersebut, maka pencarian berakhir. Akan
+        tetapi jika data yang dicari lebih besar dari data yang berada di indeks tengah tersebuh, maka
+        dilakukan pencarian lagi. Hanya saja pencarian tidak dilakukan pada seluruh data, hanya data
+        yang berada indeks-indeks setelah indeks tengah tadi, karena data sebelum indeks tengah, pasti
+        lebih kecil nilainya, sehingga tidak perlu dilakukan pencarian lagi. Proses ini dilakukan secara
+        terus menerus sampai data ketemu atau tidak ada lagi data yang dapat dicari di dalam list. Oleh
+        karena itu, binary search tidak perlu mencari di semua data pada list, sehingga waktu komputasi
+        yang dibutuhkan lebih cepat dibandingkan dengan pencarian sequential search.</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <pre>
+        def binarySearch(listData, data):
+          first = 0
+          last = len(listData) - 1
+          found = False
+          while first <= last and not found:
+            midpoint = (first + last) // 2
+            if listData[midpoint] == data:
+              found = True
+            else:
+              if data < listData[midpoint]:
+                last = midpoint - 1
+              else:
+                first = midpoint + 1
+                return found
+        a=[4,6,10,34,56,78,99]
+        print(binarySearch(a,34))
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="hashing">
+    <h1>Hashing</h1>
+    <div class="box-materi">
+        <p>Pencarian akan lebih cepat lagi jika semua data pada list terletak tepat berada ditempatnya
+          masing-masing, sehingga pencarian dilakukan hanya dengan satu kali proses perbandingan saja.
+          Algoritma ini dikenal dengan nama Hashing. Di dalam algoritma hashing ini terdapat beberapa
+          istilah dasar sebagai berikut:</p>
+        <ul>
+          <li><b>Hash Table,</b>yaitu sebuah tempat penyimpanan data, yang dibuat sedemikian rupa, sehingga
+                dapat memudahkan pencarian. Tipe data list di python dapat digunakan untuk
+                merepresentasikan hash table</li>
+          <li><b>Slot,</b>yaitu posisi (indeks) yang terdapat pada hash table sebagai tempat penyimpanan setiap
+                data. Karena slot berfungsi seperti halnya indeks, maka nilai slot adalah nilai integer mulai
+                dari nol sampai dengan ukurang dari hash table,</li>
+          <li><b>Hash Function,</b>yaitu suatu fungsi yang memetakan antara data dengan slot di dalam hash
+t                 able</li>
+        </ul>
+    </div>
+    <h2>Fungsi Hash</h2>
+    <div class="box-materi">
+      <p>Hash function ini memegang peranan penting dalam algoritma hashing, dengan hash function ini,
+        data didalam list disusun berdasarkan nilai hash, dan pencarian data dilakukan berdasarkan nilai
+        hash dari hash function ini. Hash function memiliki parameter nilai data (baik data yang akan
+        disusun didalam list ataukah data yang akan dicari), dan mengembalikan nilai integer (nilai hash)
+        yang merupakan representasi dari nomor slot.</p>
+    </div>
+    <h2>fungsi-fungsi yang diperlukan untuk algoritma hashing</h2>
+    <div class="box-materi">
+      <ul>
+        <li>hash function (gunakan remainder function, yaitu data dimodulus dengan 11), nilai balik
+            merupakan nilai hash</li>
+        <li>createHashTable, untuk membuat hash table, dengan inisialisasi semua slot berisi 'none'</li>
+        <li>putData, yaitu menyusun data ke dalam hash table, berdasarkan nilai hash yang dihasilkan</li>
+        <li>searchHash, argumen merupakan data yang dicari, dan nilai balik berupa True or False, yaitu
+            apakah data ditemukan di dalam hash table</li>
+      </ul>
+      <pre>
+        def remainderFunction (data,num):
+          return (data%num)
+        def createHashTable(num):
+          temp=[]
+          for i in range(num):
+            temp.append('none')
+          return(temp)
+        def putData(data,table):
+          for i in range(len(data)):
+            ind=remainderFunction(data[i],len(table))
+            table[ind]=data[i]
+          return(table)
+        def searchHash(data,table):
+          hashVal=remainderFunction(data,len(table))
+          if data==table[hashVal]:
+            return True
+          else:
+            return False
+        a=[54, 26, 93, 17, 77, 31]
+        hashTable=createHashTable(11)
+        print(hashTable)
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+        ['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'n
+          one', 'none']
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+        hashTable=putData(a,hashTable)
+        print(hashTable)
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+        [77, 'none', 'none', 'none', 26, 93, 17, 'none', 'none', 31, 54]
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+       searchHash(93,hashTable) 
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+        True
+      </pre>
+    </div>
+    <h2>Fungsi Hash untuk String</h2>
+    <div class="box-materi">
+      <p>Jika sebelumnya data yang digunakan adalah data dengan tipe integer, maka hash function juga
+        dapat digunakan untuk data bertipe string. Nilai dari sebuah string dapat diambil dari jumlah nilai
+        ascii karakter-karakter penyusun data string tersebut. Untuk mendapat nilai ascii dari suatu
+        karakter, dapat menggunakan perintah ord. Berikut fungsi untuk mendapat nilai ascii dari suatu
+        string.</p>
+    </div>
+    <h2>code untuk mendapatkan nilai ascii dari suatu karakter</h2>
+    <div class="box-materi">
+      <pre>
+        def strVal(strData):
+          temp=0
+          for i in range (len(strData)):
+            temp=temp+ord(strData[i])
+          return(temp)
+
+          strVal('indonesia')
+      </pre>
+      <p>Hanya saja, fungsi tersebut akan menghasilkan nilai yang sama terhadap anagram. Misalkan nilai
+        dari kata 'dia' sama dengan 'adi'</p>
+      <pre>
+        print(strVal('dia'))
+        print(strVal('adi'))
+      </pre>
+      <p>Untuk mengatasi hal ini, dapat digunakan bobot yang menunjukkan posisi masing-masing karakter
+          dari suatu string.</p>
+    </div>
+    <h2>Penanganan Collusion</h2>
+    <div class="box-materi">
+      <p>Perfect Hash Function meminimalisir terjadinya colluision, akan tetapi terkadang, collusion ini tidak
+        dapat dihindari, sehingga diperluka penanganan atau yang dikenal dengan <b>collusion resolution.</b></p>
+      <p>Penangan collusion ini dapat dilakukan dengan cara mencari kembali di dalam hash table slot
+          yang kosong untuk data yang menyebabkan terjadinya collusion. Penanganan ini dikenal dengan
+          konsep <b>bopen addressing</b>, yaitu pencarian slot kosong yang siap ditempati oleh data baru.</p>
+      <p>Contoh penanganan collusion sederhana berdasarkan konsep open adressing ini adalah <b>Linear
+          Probing</b>, yaitu mencari slot kosong dengan cara mengunjungi slot-slot ini satu persatu, dimulai
+          dari slot tempat terjadinya collusion.</p>
+    </div>
+    <h2>code untuk pembuatan fungsi Linear Probing.</h2>
+    <div class="box-materi">
+      <p>Misalkan terdapat data a=[54, 26, 93, 17, 77, 31], dan hash function yang digunakan adalah
+        remainder function, maka tambahkan fungsi linear probing, agar dapat memasukkan data baru
+        yaitu 44, 55, dan 20, sehingga a= [54, 26, 93, 17, 77, 31, 44, 55, 20]</p>
+      <pre>
+        def linearProbing(ind,hashTable,data):
+          count=ind
+          found=False
+          while (count!=ind-1) and not(found):
+            if hashTable[count]=='none':
+              found=True
+              hashTable[count]=data
+            else:
+              count=count+1
+              if count==len(hashTable)-1:
+                count=0
+          return(hashTable)
+        def putData3(a,hashTable,functionName):
+          for i in range(len(a)):
+            if functionName=='reminder':
+              ind=remainderFunction(a[i],len(hashTable))
+            elif functionName=='midSq':
+              ind=midSqFunction(a[i],len(hashTable))
+
+            if hashTable[ind]=='none':
+              hashTable[ind]=a[i]
+            else:
+              hashTable=linearProbing(ind,hashTable,a[i])
+
+          return(hashTable)
+
+          a=[54, 26, 93, 17, 77, 31]
+          hashTable=createHashTable(11)
+          print(hashTable)
+          hashTable=putData3(a,hashTable,'reminder')
+          print(hashTable)
+
+          a=[54, 26, 93, 17, 77, 31,44,55,20]
+          hashTable=createHashTable(11)
+          print(hashTable)
+          hashTable=putData3(a,hashTable,'reminder')
+          print(hashTable)
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="merge">
+    <h1>Merge Sort</h1>
+    <div class="box-materi">
+    <p>algoritma pengurutan populer yang dikenal karena efisiensi dan stabilitasnya. 
+      Algoritma ini mengikuti pendekatan Divide and Conquer (bagi dan taklukkan). 
+      Cara kerjanya adalah dengan membagi array input secara rekursif menjadi dua bagian, 
+      mengurutkan kedua bagian tersebut secara rekursif, dan akhirnya menggabungkannya kembali 
+      untuk mendapatkan array yang sudah diurutkan.</p>
+    <p>Berikut penjelasan langkah demi langkah tentang cara kerja merge sort:</p>
+    <ul>
+      <li><b>Bagi</b>Bagi daftar atau larik secara rekursif menjadi dua bagian hingga tidak dapat dibagi lagi.</li>
+      <li><b>Conquer</b>Setiap sub-array diurutkan secara individual menggunakan algoritma merge sort.</li>
+      <li><b>Penggabungan</b>Subarray yang telah diurutkan digabungkan kembali dalam urutan yang telah diurutkan. 
+        Proses ini berlanjut hingga semua elemen dari kedua subarray telah digabungkan.</li>
+    </ul>
+    </div>
+    <h2>adalah code untuk algoritma pengurutan Merge Sort, dan contoh pemanggilan fungsi
+        merge sort</h2>
+    <div class="box-materi">
+      <pre>
+        def merge_sort(a_list):
+          print("Splitting ", a_list)
+          if len(a_list) > 1:
+            mid = len(a_list) // 2
+            left_half = a_list[:mid]
+            right_half = a_list[mid:]
+            merge_sort(left_half)
+            merge_sort(right_half)
+            i = 0 #indeks left half
+            j = 0 #indeks right half
+            k = 0 # indeks hasil merging/sorting
+            while i < len(left_half) and j < len(right_half):
+              if left_half[i] < right_half[j]:
+                a_list[k] = left_half[i]
+                i = i + 1
+              else:
+                a_list[k] = right_half[j]
+                j = j + 1
+                k = k + 1
+            while i < len(left_half):
+                a_list[k] = left_half[i]
+                i = i + 1
+                k = k + 1
+            while j < len(right_half):
+                a_list[k] = right_half[j]
+                j = j + 1
+                k = k + 1
+        print("Merging ", a_list)
+
+        a = [38,12,65,22,78,25,83,21,90]
+        merge_sort(a)
+      </pre>
+    </div>
+    <div class="box-materi">
+      <pre>
+        Splitting [38, 12, 65, 22, 78, 25, 83, 21, 90]
+        Splitting [38, 12, 65, 22]
+        Splitting [38, 12]
+        Splitting [38]
+        Merging [38]
+        Splitting [12]
+        Merging [12]
+        Merging [12, 38]
+        Splitting [65, 22]
+        Splitting [65]
+        Merging [65]
+        Splitting [22]
+        Merging [22]
+        Merging [22, 65]
+        Merging [12, 22, 38, 65]
+        Splitting [78, 25, 83, 21, 90]
+        Splitting [78, 25]
+        Splitting [78]
+        Merging [78]
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="quick">
+    <h1>Quick Sort</h1>
+    <div class="box-materi">
+      <p>Tahapan pengurutan algoritma ini sama halnya
+        dengan algoritma Merge Sort, yaitu proses divide dan combine. Hanya saja Jika pada algoritma
+        merge sort, proses divide, dilakukan dengan cara membagi data menjadi dua buah bagian, dan
+        proses pengurutan terjadi pada proses merging/combine. Maka pada algoritma Quick Sort,
+        terdapat perbedaan, algoritma di bagi menjadi dua tahap</p>
+      <ul>
+        <li>Divide</li>
+        <li>Combine</li>
+      </ul>
+    </div>
+    <h2>Divide</h2>
+    <div class="box-materi">
+      <p>Berbeda dengan algoritma merge sort yang membagi data menjadi dua bagian, tanpa syarat
+        apapun, maka pada algoritma quick sort ini, pembagian data menjadi dua buah bagian, harus
+        memenuhi ketentuan bahwa, data yang berada di bagian sebelah kiri (bagian data pertama),
+        haruslah data-data yang memiliki nilai lebih kecil dari nilai pivot (tidak harus urut). Sedangkan,
+        data-data yang berada disebelah kanan (bagian data kedua), adalah data-data yang memiliki nilai
+        lebih besar dari nilai pivot,</p>
+    </div>
+    <div class="box-materi">
+      <p>Berikut fungsi untuk partisi data, dengan tiga parameter, yaitu A adalah data , p adalah indeks
+          awal dari data yang akan dipartisi, dan q adalah indeks terakhir dari data yang akan dipartisi</p>
+      <pre>
+        def partition (A,p,q):
+          x=A[p] #pivot=x=a[p]
+          i=p
+          for j in range(p+1, q+1) :
+            if A[j]<=x:
+              i=i+1
+              A[i],A[j]=A[j],A[i]
+            print(A)
+              A[p],A[i]=A[i],A[p]
+              return i
+
+        a=[37,83,10,1,45,25,12,90,54]
+        partition(a,0,len(a)-1)
+        print(a)
+      </pre>
+    </div>
+    <h2>Hasil</h2>
+    <div class="box-materi">
+      <pre>
+      [37, 83, 10, 1, 45, 25, 12, 90, 54]
+      [37, 10, 83, 1, 45, 25, 12, 90, 54]
+      [37, 10, 1, 83, 45, 25, 12, 90, 54]
+      [37, 10, 1, 83, 45, 25, 12, 90, 54]
+      [37, 10, 1, 25, 45, 83, 12, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [12, 10, 1, 25, 37, 83, 45, 90, 54]
+      </pre>
+    </div>
+    <h2>Combine</h2>
+    <div class="box-materi">
+      <p>Tahap kedua pada algoritma quicsort adalah tahapan combine. Pada tahapan ini, hanya
+        memerintahkan partisi yang berulang kali. Data yang sudah dipartisi, akan terdiri dari dua bagian
+        data, yaitu bagian pertama dan kedua.
+        Bagian pertama dilakukan partisi lagi, menjadi dua buah bagian, begitu juga bagian kedua, begitu
+        seterusnya, sampai tidak ada data lagi yang akan dipartisi. Sehingga hasil akhir adalah, data akan
+        terurut.</p>
+    </div>
+    <h2>fungsi combine untuk algoritma quicksort</h2>
+    <div class="box-materi">
+      <pre>
+        def Quicksort(A,p,q):
+          if p<q:
+            r=partition(A,p,q)
+            Quicksort(A, p, r-1)
+            Quicksort(A, r+1, q)
+        a=[37,83,10,1,45,25,12,90,54]
+        Quicksort(a,0,len(a)-1)
+      </pre>
+    </div>
+    <h2>Hasil</h2>
+    <div class="box-materi">
+      <pre>
+      [37, 83, 10, 1, 45, 25, 12, 90, 54]
+      [37, 10, 83, 1, 45, 25, 12, 90, 54]
+      [37, 10, 1, 83, 45, 25, 12, 90, 54]
+      [37, 10, 1, 83, 45, 25, 12, 90, 54]
+      [37, 10, 1, 25, 45, 83, 12, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [37, 10, 1, 25, 12, 83, 45, 90, 54]
+      [12, 10, 1, 25, 37, 83, 45, 90, 54]
+      [12, 10, 1, 25, 37, 83, 45, 90, 54]
+      [12, 10, 1, 25, 37, 83, 45, 90, 54]
+      [1, 10, 12, 25, 37, 83, 45, 90, 54]
+      [1, 10, 12, 25, 37, 83, 45, 90, 54]
+      [1, 10, 12, 25, 37, 83, 45, 90, 54]
+      [1, 10, 12, 25, 37, 83, 45, 54, 90]
+      [1, 10, 12, 25, 37, 54, 45, 83, 90]
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="shell">
+    <h1>Shell Sort</h1>
+    <p>Shell Sort merupakan pengembangan dari insertion sort.</p>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="counting">
+    <h1>Counting Sort</h1>
+    <div class="box-materi">
+        <p>Algoritma sorting yang ketiga adalah algoritma sorting yang memiliki waktu komputasi lebih rendah
+          dibandingkan kedua algoritma sebelumnya (merge sort dan quick sort), yaitu counting sort.</p>
+        <p>Pada algoritma ini, masing-masing data yang akan diurutkan, dihitung jumlahnya terlebih dahulu.
+          Sehingga ketika jumlah masing-masing data telah diketahui, maka data-data ini akan mudah
+          ditempatkan ke dalam indeks masing-masing.</p>
+        <p>Misalkan terdapat data [4, 3, 1, 2, 4, 2, 1, 1], maka akan dilakukan terlebih dahulu, perhitungan
+          jumlah masing-masing data, yaitu :
+          data-'1' berjumlah tiga data, sehingga akan menempati posisi indeks ke-0 sampai dengan indeks
+          ke-2</p>
+        <p>data-'2' berjumlah dua buah data, sehingga akan menempati indeks ke-3 sampai dengan ke-4.
+          data-'3' berjumlah satu buah data, sehingga hanya akan menempati indeks ke-5, sedangkan
+          data-'4' berjumlah dua buah data, dan kedua data ini akan menempati indeks ke-6 dan ke-7.</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <p>Berikut adalah code untuk algoritma counting sort.
+          Loop pertama untuk menyiapkan variabel yang berfungsi menyimpan jumlah komulatif dari
+          masing-masing data, sehingga dengan nilai komulatif ini, maka masing-masing data dapat
+          diletakkan pada indeks-indeks yang tepat berdasarkan nilai komulatif ini.
+          Loop kedua digunakan untuk menghitung jumlah elemen pada masing-masing data. Misalkan
+          pada contoh sebelumnya, data '1' berjumlah tiga buah elemen.
+          Dari loop kedua ini, dilakukan perhitungan komulatif dari masing-masing data.
+          Loop terakhir akan data akan ditempatkan sesuai dengan nilai komulatif tersebut.</p>
+      <pre>
+        def countingSort(A,k):
+          C=[]
+          B=[]
+          for i in range(k+1):
+            C.append(0)
+          for j in range(len(A)):
+            C[A[j]]=C[A[j]]+1
+            B.append(0)
+          for i in range(1,k+1):
+            C[i]=C[i]+C[i-1]
+          for j in range(len(A)-1,-1,-1):
+            B[C[A[j]]-1]=A[j]
+            C[A[j]]=C[A[j]]-1
+          return(B)
+
+        a_list = [54, 26, 93, 17, 1, 31, 2, 55, 20,93,20,3,4,5]
+        countingSort(a_list,93)
+      </pre>
+    </div>
+    <h2>output</h2>
+    <div class="box-materi">
+      <pre>[1, 2, 3, 4, 5, 17, 20, 20, 26, 31, 54, 55, 93, 93]</pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="linkedlist">
+    <h1>Linked List</h1>
+    <div class="box-materi">
+        <p>Bahasa pemrograman python telah menyediakan type data yang dinamis, yaitu List. Ukuran dari
+            variabel yang bertipe data list dapat diatur sesuai dengan keinginan programmer selama program
+            dijalankan, tidak harus mempunyai ukuran tetap di awal. Tipe data ini juga menyediakan method
+            menambah data pada saat diperlukan, sehingga tipe data ini bersifat dinamis.
+            Akan tetapi tidak semua pemrograman menyediakan type data seperti ini, oleh karena itu terdapat
+            suatu struktur data yang dapat dibuat oleh programmer yang bersifat dinamis, yaitu <b>Linked List.</b></p>
+        <p>Lima hal utama yang terdapat pada struktur data linked list:</p>
+        <ul>
+          <li>Node</li>
+          <li>Linked List</li>
+          <li>Penambahan Data pada Linked List</li>
+          <li>Traversial Linked List</li>
+          <li>Ordered List</li>
+        </ul>
+    </div>
+    <h2>Node</h2>
+    <div class="box-materi">
+      <p>Data di dalam memory berada di alamat yang berbeda-beda, jika dibutuhkan agar data-data
+          tersebut dapat terhubung satu sama lain, maka informasi tambahan yang menunjukkan alamat
+          data berikutnya sangatlah diperlukan.</p>
+      <p>Terdapat beberapa method penting pada class node ini, antara lain:</p>
+      <ul>
+        <li>constructor, yang akan dijalankan setiap instansiasi class</li>
+        <li>getData, untuk mengetahui informasi data yang terdapat pada node tersebut</li>
+        <li>getNext, untuk mengetahui informasi node berikutnya, jika tidak ada node berikutnya maka
+            nilai balik berupa None</li>
+        <li>setData, untuk merubah informasi data yang terdapat pada node tersebut</li>
+        <li>setNext, untuk menentukan node berikutnya yang ditunjukan oleh informasi next dari node tersebut</li>
+      </ul>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <p>Berikut adalah pembuatan class Node yang merupakan representasi dari sebuah node. Property
+          atau state yang terdapat pada class Node ini :</p>
+      <ul>
+        <li>data : berisi nilai dari node</li>
+        <li>next : berisi informasi berikutnya yang ditunjuk oleh node. Proses intansiasi, property next ini
+            diset None yang merupakan representasi Nil atau Ground, berarti tidak ada node yang
+            ditunjuk oleh node ini</li>
+      </ul>
+      <pre>
+        class Node:
+          def __init__(self, init_data):
+            self.data = init_data
+            self.next = None
+          def getData(self):
+            return self.data
+          def getNext(self):
+            return self.next
+          def setData(self, newdata):
+             self.data = newdata
+          def setNext(self, new_next):
+            self.next = new_next
+      </pre>
+      <p>Berikut adalah contoh penggunaan class Node.</p>
+      <pre>
+        a=Node(93)
+        b=Node(20)
+        print(a.getNext())
+        print(b.getNext())
+        a.setNext(b)
+        print(a.getNext())
+      </pre>
+    </div>
+    <h2>output</h2>
+    <div class="box-materi">
+      <pre>
+        None
+        None
+        <__main__.Node object at 0x7f63af675f60>
+      </pre>
+      <p>Pada code diatas, terdapat obyek a dan obyek b yang memiliki tipe data class Node . Pada
+        saat instansiasi, property data kedua obyek ini bernilai 93 dan 20 , serta property next bernilai
+        <b>None.</b></p>
+      <p>Pada baris kelima, terdapat perintah a.setNext(b) , yang berarti property next dari obyek a
+          akan menunjuk ke obyek b . Sehingga ketika dilakukan perintah print(a.getNext()) akan
+          menunjukkan ke suatu class Node.</p>
+    </div>
+    <h2>Linked List Class</h2>
+    <div class="box-materi">
+      <p>Linked list merupakan kumpulan dari node-node yang terhubung satu sama lain. Untuk
+          mengakses node-node yang terdapat pada linked list tersebut, haruslah diketahui terlebih dahulu
+          lokasi node pertama dari suatu linked list, sehingga diperlukan pointer tambahan untuk
+          menunjukkan keberadaan node pertama.</p>
+    </div>
+    <h2>Penambahan Data pada Linked List</h2>
+    <div class="box-materi">
+      <p>Secara default, penambahan data baru diletakkan pada awal linked list atau yang terdapat pada
+          pointer head. Penambahan data baru ini, dilakukan dengan dua tahapan :</p>
+      <ul>
+        <li>Tautkan node baru ini ke node awal dari linked list</li>
+        <li>modifikasi head dari linked list agar menunjuk pada node baru ini,</li>
+      </ul>
+    </div>
+    <h2>Traversal Linked List</h2>
+    <div class="box-materi">
+      <p>Pada proses penelusuran atau traversal dibutuhkan pointer bantuan. Pointer bantuan yang
+        ditunjukkan pada Gambar 6 tersebut, adalah pointer curent yang bergerak dari node awal sampai
+        dengan node akhir.
+        Proses traversal ini dibutuhkan untuk beberapa hal, seperti untuk menghitung jumlah node yang
+        terdapat pada Linked List, untuk mencari node pada linked list, untuk menampilkan seluruh node
+        dari linked list, untuk menyisipkan node setelah atau sebelum node yang sudah terdapat pada
+        linked list, dan untuk menghapus suatu node.</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <p>Implementasi pertama yang dibuat adalah pembuatan method size(), untuk menghitung jumlah
+        node. Pada method size terdapat beberapa tahapan :</p>
+      <ul>
+        <li>pointer bantuan curent berada pada node yang ditunjuk oleh head (yaitu node pertama)</li>
+        <li>pointer curent bergerak, dengan perintah curent=curent.getNext() , sekaligus dilakukan
+            increment variabel count, yang merepresentasikan jumlah node</li>
+        <li>pergerakan atau traversal ini akan berakhir ketika pointer curent menunjuk pada None, yang
+            merepresentasikan, tidak ada lagi node yang terdapat pada Linked list</li>
+      </ul>
+      <pre>
+        class LinkedList:
+          def __init__(self):
+            self.head = None
+          def isEmpty(self):
+            return self.head==None
+          def add(self, item):
+            temp = Node(item)
+            temp.setNext(self.head)
+            self.head = temp
+          def size(self):
+            curent = self.head
+            count = 0
+            while curent != None:
+              count = count + 1
+              curent = curent.getNext()
+            return count
+      </pre>
+      <p>Berikut contoh penggunaan method size() pada class LinkedList</p>
+      <pre>
+        mylist=LinkedList()
+        mylist.add(45)
+        mylist.add(34)
+        mylist.add(70)
+        print(mylist.size())
+      </pre>
+      <p>Output</p>
+      <pre>3</pre>
+    </div>
+    <h2>Ordered List</h2>
+    <div class="box-materi">
+      <p>Proses pencarian pada linked list sebelumnya dilakukan dengan cara mencari node satu persatu
+        sampai node terakhir. Proses pencarian ini akan menjadi lebih cepat jika data sudah dalam
+        keadaan terurut, sehingga pencarian dapat dihentikan ketika ditemukan node dengan data lebih
+        rendah atau lebih tinggi. Class Ordered List akan memudahkan pencarian suatu node, karena
+        data yang terdapat pada class ini sudah dalam keadaan terurut.</p>
+      <p>Method yang terdapat pada ordered list, sama halnya dengan class linkedlist, hanya saja terdapat
+        perbedaan pada method untuk add data (karena node yang terbentuk harus dalam keadaan
+        terurut), dan method search data.</p>
+    </div>
+    <h2>method untuk class ordered list</h2>
+    <div class="box-materi">
+      <pre>
+        class OrderedLinkedList:
+          def __init__(self):
+            self.head = None
+          def isEmpty(self):
+            return self.head==None
+          def size(self):
+            curent = self.head
+            count = 0
+            while curent != None:
+              count = count + 1
+              curent = curent.getNext()
+              return count
+          def display(self):
+            curent = self.head
+            while curent != None:
+              print(curent.getData())
+              curent = curent.getNext()
+          def remove(self, item):
+            curent = self.head
+            previous = None
+            found = False
+            while not found:
+              if curent.getData() == item:
+                found = True
+              else:
+                previous = curent
+                curent = curent.getNext()
+              if previous == None:
+                self.head = curent.getNext()
+            else:
+                previous.setNext(curent.getNext())
+          def search(self,item):
+            curent = self.head
+            found = False
+            stop=False
+            while curent != None and not found and not stop:
+              if curent.getData() == item:
+                 found = True
+             else:
+                if curent.getData() > item:
+                  stop = True
+                else:
+                  curent = curent.getNext()
+          return found
+          def add(self, item):
+            curent=self.head
+            previous = None
+            stop = False
+            while curent != None and not stop:
+              if curent.getData() > item:
+                stop = True
+              else:
+                previous = curent
+                curent = curent.getNext()
+            temp = Node(item)
+            if previous == None:
+              temp.setNext(self.head)
+              self.head = temp
+            else: # ditautkan antara previous dengan curent
+             temp.setNext(curent)
+            previous.setNext(temp)
+      </pre>
+      <p>Berikut adalah contoh penggunaan class ordered Linked List</p>
+      <pre>
+        myList=OrderedLinkedList()
+        myList.add(9)
+
+        myList.add(14)
+        myList.display()
+
+        myList.add(100)
+        myList.display()
+      </pre>
+      <p>output</p>
+      <pre>
+        9
+        14
+        100
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <div class="halaman-materi" id="tree">
+    <h1>Tree</h1>
+    <div class="box-materi">
+      <p>Tree merupakan struktur data yang berbentuk non linear, berbeda dengan struktur data stack,
+        queue, ataupun deque. Bentuk Tree di computer science hampir sama dengan tree yang terdapat
+        pada ekosistem biologi, yaitu keduanya memiliki root, leaves, dan branches. Hanya saja, jika pada
+        ekosistem biologi, akar terletak di bagian paling bawah dan daun ataupun batang terletak
+        diatasnya, maka tree pada computer science agak sedikit berbeda, yaitu, akar terletak pada
+        bagian paling atas, sedangkan daun dan cabangnya berada di bawahnya.</p>
+      <p>Deskripsi mengenai Tree ini akan dibagi menjadi dua bagian, yaitu:</p>
+      <ul>
+        <li>Tree</li>
+        <li>Binary Tree</li>
+      </ul>
+    </div>
+    <h2>Tree</h2>
+    <div class="box-materi">
+      <p>Pada computer science, pencarian solusi dimulai dari root, bergerak ke bawah mengikuti
+        cabangnya atau edge, sampai dengan leaves atau daun. Informasi yang terdapat pada daun inilah
+        yang merupakan solusi yang dicari.</p>
+      <p>Beberapa istilah pada Tree yang harus diketahui adalah sebagai berikut :</p>
+      <ul>
+        <li><b>Node,</b> merupakan bagian dari tree yang menyimpan informasi atau juga disebut sebagai key</li>
+        <li><b>Edge,</b> yang menghubungkan antara node yang satu dengan yang lain. Hanya ada satu edge
+            yang masuk ke dalam node, dan satu atau lebih edge yang keluar dari suatu node</li>
+        <li><b>Root,</b> node yang terletak di paling atas, tidak ada edge yang masuk ke dalam node root ini,
+            tapi root mempunyai satu atau lebih dari satu edge yang keluar.</li>
+        <li><b>path,</b> merupakan urutan node dari root sampai tujuan, misalkan computer --> D: --> Mata
+            Kuliah --> Struktur Data</li>
+        <li><b>children,</b> merupakan node-node yang memiliki edge yang masuk dari node yang sama.
+            Misalkan program files, users, dan windows merupakan children, krn memiliki edge masuk
+            yang sama-sama berasal dari node C:</li>
+        <li><b>Parent, </b>node yang memiliki edge yang keluar dari node tersebut, misalkan node C: adalah
+            parent dari program files, users, dan windows</li>
+        <li><b>Siblings,</b> adalah node-node yang berasal dari parent yang sama</li>
+        <li><b>subtree,</b> kumpulan dari node dan edge yang terdiri dari parent dan semua node setelah
+            parent</li>
+        <li><b>leaf node,</b> node yang tidak memiliki edge yang keluar, node yang tidak memiliki children</li>
+        <li><b>level,</b> tingkatan dari node. Root merupakan level ke-0, semakin kebawah maka level dari
+            node tersebut semakin besar, misalkan struktur data berada di level ke-3</li>
+        <li><b>height,</b> merupakan tinggi tree, nilai dari height ini adalah level maksimum dari tree</li>
+      </ul>
+    </div>
+    <h2>Binary Tree</h2>
+    <div class="box-materi">
+      <p>Binary tree merupakan tree dimana setiap parent hanya memiliki dua buah atau satu node
+          children saja.</p>
+      <p>Karena didalam binary tree terdiri node dimana setiap node memiliki informasi mengenai nilai node
+        dan edge (method untuk menambahkan node baru pada tree), maka tree ataupun binary tree ini
+        akan lebih mudah diimplementasikan dengan menggunakan tipe data class.</p>
+    </div>
+    <h2>Code</h2>
+    <div class="box-materi">
+      <p>implementasi class binary Tree, dimana pada class ini terdapat tiga buah property atau
+        state, yaitu key, leftChild, dan rightChild. Key digunakan untuk informasi nilai yang terdapat pada
+        node, lefchild dan rightchild digunakan sebagai pointer untuk menunjukkan child sebelah kiri dan
+        kanan dari node.</p>
+      <pre>
+        class BinaryTree:
+          def __init__(self, root):
+            self.key = root
+            self.leftChild = None
+            self.rightChild = None
+        myTree=BinaryTree(10)
+        print(myTree.leftChild)
+      </pre>
+      <p>output</p>
+      <pre>
+        None
+      </pre>
+    </div>
+    <button class="btn kembali" onclick="kembali()">Kembali</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Struktur Data | Resume Materi 📚</p>
+  </footer>
+
+  <script>
+
+    function bukaMateri(id){
+
+      document.querySelector("nav").style.display = "none";
+      document.querySelector(".hero").style.display = "none";
+      document.querySelector(".container").style.display = "none";
+      document.querySelector("footer").style.display = "none";
+
+      document.querySelectorAll(".halaman-materi")
+      .forEach(item => {
+        item.style.display = "none";
+      });
+
+      document.getElementById(id).style.display = "block";
+
+    }
+
+    function kembali(){
+
+      document.querySelector("nav").style.display = "flex";
+      document.querySelector(".hero").style.display = "block";
+      document.querySelector(".container").style.display = "block";
+      document.querySelector("footer").style.display = "block";
+
+      document.querySelectorAll(".halaman-materi")
+      .forEach(item => {
+        item.style.display = "none";
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
